@@ -1,0 +1,92 @@
+{
+	"name": "colab-pro",
+	"displayName": "Colab Pro: Zero-Touch Automation",
+	"description": "Zero-Touch automated training on Google Colab Pro.",
+	"version": "0.1.0",
+	"publisher": "lixiaowww",
+	"icon": "icon.png",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/antigravity/colab-pro-extension"
+	},
+	"bugs": {
+		"url": "https://github.com/antigravity/colab-pro-extension/issues"
+	},
+	"homepage": "https://github.com/antigravity/colab-pro-extension#readme",
+	"engines": {
+		"vscode": "^1.75.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"activationEvents": [],
+	"main": "./out/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "colab-pro.run",
+				"title": "Colab Pro: Run Automation"
+			},
+			{
+				"command": "colab-pro.stop",
+				"title": "Colab Pro: Stop Session"
+			},
+			{
+				"command": "colab-pro.openConfig",
+				"title": "Colab Pro: Open Configuration"
+			}
+		],
+		"configuration": {
+			"title": "Colab Pro",
+			"properties": {
+				"colab-pro.notebookUrl": {
+					"type": "string",
+					"default": "",
+					"description": "The URL of your Google Colab notebook."
+				},
+				"colab-pro.gpuPriority": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"default": [
+						"A100",
+						"V100",
+						"T4"
+					],
+					"description": "Priority list for GPU allocation."
+				},
+				"colab-pro.driveSyncPath": {
+					"type": "string",
+					"default": "",
+					"description": "Local path to your Google Drive sync folder."
+				},
+				"colab-pro.account": {
+					"type": "string",
+					"default": "",
+					"description": "Your Google/Colab account email."
+				},
+				"colab-pro.trainingFilePath": {
+					"type": "string",
+					"default": "",
+					"description": "Path to the training file (e.g., a .py or .ipynb file)."
+				},
+				"colab-pro.resultsSavePath": {
+					"type": "string",
+					"default": "",
+					"description": "Path where training results should be saved."
+				}
+			}
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run compile",
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./"
+	},
+	"devDependencies": {
+		"@types/vscode": "^1.75.0",
+		"@types/node": "16.x",
+		"typescript": "^4.9.5"
+	}
+}
